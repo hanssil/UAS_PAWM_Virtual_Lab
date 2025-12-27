@@ -2,20 +2,20 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db, auth } from './firebase';
 
 /**
- * STRUKTUR DATA YANG SAMA DENGAN WEB
+ * Firestore data structure (synced with web version)
  * 
- * Collection: quizResults (bukan quiz-results)
- * Document ID: `${uid}__${topic}` (contoh: "abc123__gerak-lurus")
+ * Collection: quizResults
+ * Document ID format: `${uid}__${topic}` (example: "abc123__gerak-lurus")
  * 
  * Fields:
- * - userId: Firebase UID (bukan email!)
- * - userEmail: email user
+ * - userId: Firebase UID
+ * - userEmail: user's email address
  * - topic: "gerak-lurus" | "gerak-parabola" | "pegas"
- * - correctAnswers: jumlah jawaban benar (0-5)
+ * - correctAnswers: number of correct answers (0-5)
  * - totalQuestions: 5
- * - lastScore: persentase 0-100
- * - completedAt: ISO string date
- * - attempts: jumlah percobaan
+ * - lastScore: percentage score 0-100
+ * - completedAt: ISO timestamp
+ * - attempts: number of quiz attempts
  */
 
 export interface QuizResult {
@@ -43,9 +43,9 @@ function docIdOf(uid: string, topic: string): string {
 }
 
 /**
- * MAPPING TOPIC NAMES
- * Mobile route menggunakan "gerak-parabola", tapi web menggunakan "parabola"
- * Kita perlu normalize agar Firestore document ID nya sama
+ * Normalize topic names between mobile and web
+ * Mobile uses "gerak-parabola" while web uses "parabola"
+ * This ensures consistent Firestore document IDs across platforms
  */
 function normalizeTopicName(topic: string): string {
   const mapping: Record<string, string> = {
@@ -82,7 +82,7 @@ export async function saveQuizResult(
     const prevSnap = await getDoc(docRef);
     const attempts = prevSnap.exists() ? (prevSnap.data().attempts || 0) + 1 : 1;
 
-    // Data yang disimpan (struktur SAMA dengan web)
+    // Quiz data structure (synced with web)
     const quizResult: QuizResult = {
       userId: user.uid,
       userEmail: user.email || '',
@@ -97,18 +97,18 @@ export async function saveQuizResult(
     // Simpan dengan merge (update jika ada, create jika belum)
     await setDoc(docRef, quizResult, { merge: true });
     
-    console.log('✅ Hasil kuis tersimpan di quizResults:', docId);
-    console.log('📊 Data:', quizResult);
+    console.log('Quiz result saved to quizResults:', docId);
+    console.log('Data:', quizResult);
     
   } catch (error) {
-    console.error('❌ Error menyimpan hasil kuis:', error);
+    console.error('Error saving quiz result:', error);
     throw error;
   }
 }
 
 /**
- * Ambil riwayat kuis untuk satu topik (SINKRON DENGAN WEB)
- * Menggunakan document ID yang sama dengan web
+ * Fetch quiz history for a specific topic
+ * Uses the same document ID format as web version for cross-platform sync
  */
 export async function getQuizHistory(topic: string): Promise<QuizHistory | null> {
   try {
@@ -127,7 +127,7 @@ export async function getQuizHistory(topic: string): Promise<QuizHistory | null>
     const docSnap = await getDoc(docRef);
 
     if (!docSnap.exists()) {
-      console.log('📝 Belum ada riwayat untuk topik:', topic);
+      console.log('No history found for topic:', topic);
       return null;
     }
 
@@ -141,19 +141,19 @@ export async function getQuizHistory(topic: string): Promise<QuizHistory | null>
       lastAttemptDate: new Date(data.completedAt)
     };
 
-    console.log(`📊 Riwayat kuis ${topic}:`, history);
+    console.log(`Quiz history for ${topic}:`, history);
     
     return history;
     
   } catch (error) {
-    console.error('❌ Error mengambil riwayat kuis:', error);
+    console.error('Error fetching quiz history:', error);
     return null;
   }
 }
 
 /**
- * Ambil semua riwayat kuis (untuk home screen)
- * SINKRON DENGAN WEB
+ * Fetch all quiz history for home screen display
+ * Synced with web version data structure
  */
 export async function getAllQuizHistory(): Promise<Map<string, QuizHistory>> {
   try {
@@ -197,12 +197,12 @@ export async function getAllQuizHistory(): Promise<Map<string, QuizHistory>> {
       }
     });
 
-    console.log('📚 Semua riwayat kuis:', historyMap);
+    console.log('All quiz history:', historyMap);
     
     return historyMap;
     
   } catch (error) {
-    console.error('❌ Error mengambil semua riwayat:', error);
+    console.error('Error fetching all history:', error);
     return new Map();
   }
 }

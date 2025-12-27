@@ -9,62 +9,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // semua fungsi kuis ada disini
 function initKuis() {
-    // data soal-soal kuis
+    // data soal-soal kuis (bisa diubah sesuai kebutuhan)
     const soalKuis = [
         {
-            pertanyaan: "Gerak parabola merupakan perpaduan antara dua gerak, yaitu...",
+            pertanyaan: "Apa yang dimaksud dengan Gerak Lurus Beraturan (GLB)?",
             pilihan: [
-                "GLB pada sumbu X dan GLBB pada sumbu Y",
-                "GLBB pada sumbu X dan GLB pada sumbu Y",
-                "GLB pada kedua sumbu",
-                "GLBB pada kedua sumbu"
-            ],
-            jawaban: "A",
-            penjelasan: "Gerak parabola adalah perpaduan GLB (kecepatan horizontal tetap) pada sumbu X dan GLBB (pengaruh gravitasi) pada sumbu vertikal Y."
-        },
-        {
-            pertanyaan: "Manakah rumus untuk menghitung Jarak Mendatar Maksimum (R)?",
-            pilihan: [
-                "$$ R = \\frac{v_0^2 \\sin^2 \\theta}{2g} $$",
-                "$$ R = \\frac{2 v_0 \\sin \\theta}{g} $$",
-                "$$ R = \\frac{v_0^2 \\sin(2\\theta)}{g} $$",
-                "$$ R = v_0 \\cos \\theta $$"
-            ],
-            jawaban: "C",
-            penjelasan: "Rumus jarak mendatar maksimum (Range) adalah $ R = \\frac{v_0^2 \\sin(2\\theta)}{g} $."
-        },
-        {
-            pertanyaan: "Manakah rumus untuk menghitung Tinggi Maksimum (h)?",
-            pilihan: [
-                "$$ h = \\frac{v_0^2 \\sin^2 \\theta}{2g} $$",
-                "$$ h = \\frac{v_0^2 \\sin(2\\theta)}{g} $$",
-                "$$ h = v_0 \\sin \\theta $$",
-                "$$ h = \\frac{(v_0 \\cos \\theta)^2}{2g} $$"
-            ],
-            jawaban: "A",
-            penjelasan: "Rumus tinggi maksimum adalah $ h = \\frac{(v_0 \\sin \\theta)^2}{2g} $ atau $ h = \\frac{v_0^2 \\sin^2 \\theta}{2g} $."
-        },
-        {
-            pertanyaan: "Sebuah bola ditendang dengan kecepatan 20 m/s pada sudut 45°. Berapa jarak mendatarnya? (g = 10 m/s²)",
-            pilihan: [
-                "10 m",
-                "20 m",
-                "40 m",
-                "80 m"
-            ],
-            jawaban: "C",
-            penjelasan: "Jawab: $ R = \\frac{v_0^2 \\sin(2\\theta)}{g} = \\frac{(20^2) \\sin(2 \\times 45^\\circ)}{10} = \\frac{400 \\times \\sin(90^\\circ)}{10} = \\frac{400 \\times 1}{10} = 40 $ m."
-        },
-        {
-            pertanyaan: "Agar sebuah proyektil mencapai jarak mendatar terjauh (R maksimum), berapakah sudut elevasi (θ) yang ideal?",
-            pilihan: [
-                "30°",
-                "45°",
-                "60°",
-                "90°"
+                "Gerak dengan kecepatan berubah",
+                "Gerak dengan kecepatan tetap",
+                "Gerak dengan percepatan tetap",
+                "Gerak melingkar"
             ],
             jawaban: "B",
-            penjelasan: "Jarak maksimum dicapai saat nilai $ \\sin(2\\theta) $ maksimum (yaitu 1). Ini terjadi ketika $ 2\\theta = 90^\\circ $, sehingga $ \\theta = 45^\\circ $."
+            penjelasan: "GLB adalah gerak benda pada lintasan lurus dengan kecepatan tetap (konstan)."
+        },
+        {
+            pertanyaan: "Rumus yang benar untuk GLB adalah...",
+            pilihan: [
+                "$$ s = v \\times t $$",
+                "$$ s = v_0 t + \\frac{1}{2} a t^2 $$",
+                "$$ v = v_0 + a t $$",
+                "$$ v^2 = v_0^2 + 2 a s $$"
+            ],
+            jawaban: "A",
+            penjelasan: "Rumus GLB adalah s = v x t karena kecepatan (v) konstan dan tidak ada percepatan (a=0)."
+        },
+        {
+            pertanyaan: "Pada GLB, nilai percepatan (a) adalah...",
+            pilihan: [
+                "a > 0 (dipercepat)",
+                "a < 0 (diperlambat)",
+                "a = 0 (nol)",
+                "a = 9.8 m/s²"
+            ],
+            jawaban: "C",
+            penjelasan: "Karena kecepatannya tetap, maka tidak ada perubahan kecepatan. Percepatan adalah perubahan kecepatan, sehingga percepatannya nol (a=0)."
+        },
+        {
+            pertanyaan: "Sebuah mobil bergerak dengan kecepatan tetap 72 km/jam. Berapa jarak yang ditempuh dalam 10 detik?",
+            pilihan: [
+                "720 meter",
+                "200 meter",
+                "20 meter",
+                "72 meter"
+            ],
+            jawaban: "B",
+            penjelasan: "Pertama, ubah v = 72 km/jam menjadi m/s. (72 * 1000) / 3600 = 20 m/s. Lalu, s = v x t = 20 m/s * 10 s = 200 meter."
+        },
+        {
+            pertanyaan: "Grafik hubungan Jarak (s) terhadap Waktu (t) pada GLB berbentuk...",
+            pilihan: [
+                "Garis lurus horizontal",
+                "Garis lurus miring ke atas (linear)",
+                "Garis melengkung (parabola)",
+                "Garis lurus vertikal"
+            ],
+            jawaban: "B",
+            penjelasan: "Karena s = v*t, jarak (s) berbanding lurus dengan waktu (t). Ini menghasilkan grafik linear (garis lurus miring) yang dimulai dari nol."
         }
     ];
 
@@ -81,6 +81,8 @@ function initKuis() {
     const submitButton = document.getElementById('submit-button');
     const nextButton = document.getElementById('next-button');
     const ulangButton = document.getElementById('ulang-button');
+
+    // element hasil kuis
     const hasilIkon = document.getElementById('hasil-ikon');
     const hasilSkorTeks = document.getElementById('hasil-skor-teks');
     const hasilPersenTeks = document.getElementById('hasil-persen-teks');
@@ -88,102 +90,11 @@ function initKuis() {
     const hasilFeedbackTeks = document.getElementById('hasil-feedback-teks');
     const hasilFeedbackEmoji = document.getElementById('hasil-feedback-emoji');
 
-    // konfigurasi API sederhana
-    const API_BASE = (typeof window.API_BASE !== 'undefined' && window.API_BASE !== null) ? window.API_BASE : 'http://localhost:3000';
-    const API_URL = API_BASE === '' ? '/api' : `${API_BASE}/api`;
-
-    async function getAuthHeaders() {
-        const user = auth.currentUser;
-        if (!user) return {};
-        try {
-            const token = await user.getIdToken();
-            return { Authorization: `Bearer ${token}` };
-        } catch (e) {
-            console.warn('Gagal ambil ID token:', e);
-            return {};
-        }
-    }
-
     // variabel buat nyimpen state kuis
     let nomorSoalSekarang = 0;
     let skor = 0;
     let jawabanTerpilih = null;
     let kuisSelesai = false;
-
-    // fungsi buat load nilai sebelumnya dari backend API
-    async function muatNilaiSebelumnya() {
-        try {
-            const user = auth.currentUser;
-            if (!user) return;
-            
-            const res = await fetch(`${API_URL}/kuis/parabola?uid=${encodeURIComponent(user.uid)}`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(await getAuthHeaders()),
-                },
-            });
-            if (res.ok) {
-                const data = await res.json();
-                console.log('Data kuis parabola sebelumnya (API):', data);
-                
-                const banner = document.createElement('div');
-                banner.style.cssText = 'background: #e3f2fd; border-left: 4px solid #2196F3; padding: 12px; margin-bottom: 20px; border-radius: 4px; font-size: 14px;';
-                banner.innerHTML = `
-                    <strong>Nilai Terakhir:</strong> ${data.lastScore}% 
-                    (${data.correctAnswers}/${data.totalQuestions} benar) | 
-                    Percobaan: ${data.attempts || 1}x
-                `;
-                 // cek dulu banner belum ada
-                if (!kuisContainer.querySelector('div[style*="background: #e3f2fd"]')) {
-                    kuisContainer.insertBefore(banner, kuisContainer.firstChild);
-                }
-            } else if (res.status !== 404) {
-                console.warn('Gagal ambil nilai sebelumnya:', res.status);
-            }
-        } catch (error) {
-            console.error('Error load previous score:', error);
-        }
-    }
-
-    async function simpanHasilKuis() {
-        try {
-            const user = auth.currentUser;
-            if (!user) {
-                console.error('User tidak terautentikasi');
-                return;
-            }
-
-            const persen = (skor / soalKuis.length) * 100;
-            const payload = {
-                uid: user.uid,
-                userEmail: user.email,
-                lastScore: parseFloat(persen.toFixed(2)),
-                totalQuestions: soalKuis.length,
-                correctAnswers: skor
-            };
-
-            const res = await fetch(`${API_URL}/kuis/parabola`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(await getAuthHeaders()),
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                console.error('Gagal simpan hasil kuis parabola (API):', res.status, err);
-            } else {
-                const saved = await res.json();
-                console.log('Hasil kuis parabola tersimpan (API):', saved);
-            }
-            
-        } catch (error) {
-            console.error('Error menyimpan hasil kuis:', error.code, error.message);
-            console.error('Full error:', error);
-        }
-    }
 
     function mulaiKuis() {
         nomorSoalSekarang = 0;
@@ -191,42 +102,56 @@ function initKuis() {
         kuisSelesai = false;
         hasilContainer.style.display = 'none';
         kuisContainer.style.display = 'block';
-
+        
         // hapus banner nilai lama kalo ada
         const oldBanner = kuisContainer.querySelector('div[style*="background: #e3f2fd"]');
         if (oldBanner) {
             oldBanner.remove();
         }
-
+        
+        // load nilai sebelumnya
         muatNilaiSebelumnya();
+        
         muatSoal();
     }
 
     function muatSoal() {
+        // reset state
         jawabanTerpilih = null;
         penjelasanBox.style.display = 'none';
         submitButton.style.display = 'block';
         nextButton.style.display = 'none';
+        
+        // hapus class benar/salah dari box penjelasan
         penjelasanBox.classList.remove('benar', 'salah');
 
+        // ambil data soal
         const soal = soalKuis[nomorSoalSekarang];
+        
+        // update info
         infoPertanyaan.textContent = `Pertanyaan ${nomorSoalSekarang + 1} dari ${soalKuis.length}`;
         infoSkor.textContent = `Skor: ${skor} / ${soalKuis.length}`;
         pertanyaanTeks.textContent = soal.pertanyaan;
-        pilihanContainer.innerHTML = '';
 
+        // kosongin pilihan ganda
+        pilihanContainer.innerHTML = '';
+        
+        // buat tombol pilihan ganda
         soal.pilihan.forEach(pilihan => {
             const button = document.createElement('button');
             button.className = 'pilihan-ganda';
-            button.dataset.pilihan = ['A', 'B', 'C', 'D'][soal.pilihan.indexOf(pilihan)];
+            button.dataset.pilihan = ['A', 'B', 'C', 'D'][soal.pilihan.indexOf(pilihan)]; 
+            
             button.innerHTML = `
                 <span class="pilihan-label">${button.dataset.pilihan}</span>
                 <span class="pilihan-teks">${pilihan}</span>
             `;
+
             button.addEventListener('click', () => pilihJawaban(button));
             pilihanContainer.appendChild(button);
         });
 
+        // render mathjax kalo ada rumus
         if (typeof MathJax !== 'undefined') {
             MathJax.typesetPromise([pilihanContainer, pertanyaanTeks]);
         }
@@ -234,9 +159,13 @@ function initKuis() {
 
     function pilihJawaban(button) {
         if (kuisSelesai || submitButton.style.display === 'none') return;
+
+        // hapus selected dari semua tombol
         Array.from(pilihanContainer.children).forEach(btn => {
             btn.classList.remove('selected');
         });
+
+        // tambahin selected ke tombol yang diklik
         button.classList.add('selected');
         jawabanTerpilih = button.dataset.pilihan;
     }
@@ -249,22 +178,28 @@ function initKuis() {
 
         const soal = soalKuis[nomorSoalSekarang];
         const jawabanBenar = jawabanTerpilih === soal.jawaban;
+
+        // nonaktifin semua tombol pilihan
         Array.from(pilihanContainer.children).forEach(btn => {
             btn.disabled = true;
+            // tandain jawaban benar
             if (btn.dataset.pilihan === soal.jawaban) {
                 btn.classList.add('correct');
             }
         });
 
+        // tampilin penjelasan
         penjelasanTeks.textContent = soal.penjelasan;
         penjelasanBox.style.display = 'flex';
 
         if (jawabanBenar) {
             skor++;
+            // tandain pilihan user sebagai correct
             document.querySelector(`.pilihan-ganda.selected`).classList.add('correct');
             penjelasanBox.classList.add('benar');
             penjelasanIkon.textContent = '✔';
         } else {
+            // tandain pilihan user sebagai incorrect
             document.querySelector(`.pilihan-ganda.selected`).classList.add('incorrect');
             penjelasanIkon.textContent = 'i';
         }
@@ -274,10 +209,14 @@ function initKuis() {
             MathJax.typesetPromise([penjelasanTeks]);
         }
 
+        // update skor
         infoSkor.textContent = `Skor: ${skor} / ${soalKuis.length}`;
+        
+        // ganti tombol
         submitButton.style.display = 'none';
         nextButton.style.display = 'block';
 
+        // cek apa ini soal terakhir
         if (nomorSoalSekarang === soalKuis.length - 1) {
             nextButton.textContent = 'Lihat Hasil Kuis';
             kuisSelesai = true;
@@ -297,13 +236,17 @@ function initKuis() {
     function tampilkanHasil() {
         kuisContainer.style.display = 'none';
         hasilContainer.style.display = 'block';
+
         const persen = (skor / soalKuis.length) * 100;
+        
         hasilSkorTeks.textContent = `${skor} / ${soalKuis.length}`;
         hasilPersenTeks.textContent = `Skor Anda: ${persen.toFixed(0)}%`;
-        hasilFeedbackBox.className = 'hasil-feedback-badge';
 
         // simpen hasil ke firestore
-        simpanHasilKuis();
+        simpanHasilKuis(skor, soalKuis.length);
+
+        // hapus class feedback lama
+        hasilFeedbackBox.className = 'hasil-feedback-badge';
 
         if (skor === 5) {
             hasilFeedbackTeks.textContent = 'Luar Biasa!';

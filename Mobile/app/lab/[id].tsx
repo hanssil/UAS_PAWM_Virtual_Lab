@@ -7,22 +7,9 @@ import Slider from '@react-native-community/slider';
 import AppHeader from '@/components/AppHeader';
 
 /**
- * PENJELASAN TEKNIS LAB GERAK LURUS (MOBILE)
- * 
- * PERBEDAAN DENGAN WEB:
- * 1. WEB: setInterval + DOM manipulation (element.style.left)
- *    MOBILE: Animated.timing + useNativeDriver (hardware accelerated)
- * 
- * 2. WEB: Posisi dalam px (pixels)
- *    MOBILE: Transform translateX (lebih performant, GPU accelerated)
- * 
- * 3. WEB: Canvas atau HTML elements untuk visual
- *    MOBILE: Animated.View dengan styling React Native
- * 
- * PHYSICS LOGIC (SAMA):
- * - v(t) = v₀ + at (kecepatan)
- * - s(t) = v₀t + ½at² (jarak)
- * - Animasi frame-by-frame dengan delta time
+ * Virtual Lab Simulation
+ * Uses Animated.timing with useNativeDriver for hardware-accelerated animation
+ * Physics calculations: v(t) = v₀ + at, s(t) = v₀t + ½at²
  */
 
 interface LabData {

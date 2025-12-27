@@ -218,7 +218,7 @@ export default function KuisScreen() {
       setLoadingHistory(true);
       const quizHistory = await getQuizHistory(id || '');
       setHistory(quizHistory);
-      console.log('📊 Riwayat kuis loaded:', quizHistory);
+      console.log('Quiz history loaded:', quizHistory);
     } catch (error) {
       console.error('Error loading history:', error);
     } finally {
@@ -231,8 +231,8 @@ export default function KuisScreen() {
       setSavingResult(true);
       // Parameter sekarang: topic, correctAnswers, totalQuestions
       await saveQuizResult(id || '', correctAnswers, kuis.soal.length);
-      console.log('✅ Hasil tersimpan!');
-      // Reload history setelah save
+      console.log('Result saved successfully');
+      // Reload history after save
       await loadHistory();
     } catch (error) {
       console.error('Error saving result:', error);

@@ -12,59 +12,59 @@ function initKuis() {
     // data soal-soal kuis
     const soalKuis = [
         {
-            pertanyaan: "Hukum yang menyatakan bahwa gaya pegas berbanding lurus dengan pertambahan panjangnya ($ F = k \\times \\Delta x $) adalah...",
+            pertanyaan: "Gerak parabola merupakan perpaduan antara dua gerak, yaitu...",
             pilihan: [
-                "Hukum Newton",
-                "Hukum Hooke",
-                "Hukum Pascal",
-                "Hukum Archimedes"
-            ],
-            jawaban: "B",
-            penjelasan: "Hukum Hooke ($ F = k \\times \\Delta x $) menyatakan hubungan antara gaya (F), konstanta pegas (k), dan pertambahan panjang (Δx)."
-        },
-        {
-            pertanyaan: "Manakah rumus untuk menghitung Periode (T) getaran pada pegas?",
-            pilihan: [
-                "$$ T = 2\\pi \\sqrt{\\frac{k}{m}} $$",
-                "$$ T = 2\\pi \\sqrt{\\frac{m}{k}} $$",
-                "$$ T = \\frac{1}{2\\pi} \\sqrt{\\frac{k}{m}} $$",
-                "$$ T = k \times m $$"
-            ],
-            jawaban: "B",
-            penjelasan: "Rumus periode getaran pegas adalah $ T = 2\\pi \\sqrt{\\frac{m}{k}} $, di mana m = massa dan k = konstanta pegas."
-        },
-        {
-            pertanyaan: "Manakah rumus untuk menghitung Energi Potensial Pegas ($ E_p $)?",
-            pilihan: [
-                "$$ E_p = mgh $$",
-                "$$ E_p = \\frac{1}{2} m v^2 $$",
-                "$$ E_p = \\frac{1}{2} k x^2 $$",
-                "$$ E_p = F \\times x $$"
-            ],
-            jawaban: "C",
-            penjelasan: "Energi potensial yang tersimpan pada pegas dihitung dengan rumus $ E_p = \\frac{1}{2} k x^2 $, di mana k = konstanta pegas dan x = simpangan."
-        },
-        {
-            pertanyaan: "Sebuah pegas dengan konstanta 200 N/m ditarik sejauh 5 cm. Berapa gaya yang bekerja pada pegas?",
-            pilihan: [
-                "1 N",
-                "10 N",
-                "100 N",
-                "1000 N"
-            ],
-            jawaban: "B",
-            penjelasan: "Ubah $ \\Delta x = 5 $ cm = 0.05 m. Maka $ F = k \\times \\Delta x = 200 \\times 0.05 = 10 $ N."
-        },
-        {
-            pertanyaan: "Jika massa beban (m) pada pegas ditambah menjadi 4 kali semula, apa yang terjadi pada periode (T) getarannya?",
-            pilihan: [
-                "Periode menjadi 2 kali semula",
-                "Periode menjadi 4 kali semula",
-                "Periode menjadi setengah kali semula",
-                "Periode tetap"
+                "GLB pada sumbu X dan GLBB pada sumbu Y",
+                "GLBB pada sumbu X dan GLB pada sumbu Y",
+                "GLB pada kedua sumbu",
+                "GLBB pada kedua sumbu"
             ],
             jawaban: "A",
-            penjelasan: "Karena $ T = 2\\pi \\sqrt{\\frac{m}{k}} $, periode (T) berbanding lurus dengan akar massa ($ \\sqrt{m} $). Jika m menjadi 4m, maka T baru adalah $ \\sqrt{4m} = 2 \\times \\sqrt{m} $. Jadi, periode menjadi 2 kali semula."
+            penjelasan: "Gerak parabola adalah perpaduan GLB (kecepatan horizontal tetap) pada sumbu X dan GLBB (pengaruh gravitasi) pada sumbu vertikal Y."
+        },
+        {
+            pertanyaan: "Manakah rumus untuk menghitung Jarak Mendatar Maksimum (R)?",
+            pilihan: [
+                "$$ R = \\frac{v_0^2 \\sin^2 \\theta}{2g} $$",
+                "$$ R = \\frac{2 v_0 \\sin \\theta}{g} $$",
+                "$$ R = \\frac{v_0^2 \\sin(2\\theta)}{g} $$",
+                "$$ R = v_0 \\cos \\theta $$"
+            ],
+            jawaban: "C",
+            penjelasan: "Rumus jarak mendatar maksimum (Range) adalah $ R = \\frac{v_0^2 \\sin(2\\theta)}{g} $."
+        },
+        {
+            pertanyaan: "Manakah rumus untuk menghitung Tinggi Maksimum (h)?",
+            pilihan: [
+                "$$ h = \\frac{v_0^2 \\sin^2 \\theta}{2g} $$",
+                "$$ h = \\frac{v_0^2 \\sin(2\\theta)}{g} $$",
+                "$$ h = v_0 \\sin \\theta $$",
+                "$$ h = \\frac{(v_0 \\cos \\theta)^2}{2g} $$"
+            ],
+            jawaban: "A",
+            penjelasan: "Rumus tinggi maksimum adalah $ h = \\frac{(v_0 \\sin \\theta)^2}{2g} $ atau $ h = \\frac{v_0^2 \\sin^2 \\theta}{2g} $."
+        },
+        {
+            pertanyaan: "Sebuah bola ditendang dengan kecepatan 20 m/s pada sudut 45°. Berapa jarak mendatarnya? (g = 10 m/s²)",
+            pilihan: [
+                "10 m",
+                "20 m",
+                "40 m",
+                "80 m"
+            ],
+            jawaban: "C",
+            penjelasan: "Jawab: $ R = \\frac{v_0^2 \\sin(2\\theta)}{g} = \\frac{(20^2) \\sin(2 \\times 45^\\circ)}{10} = \\frac{400 \\times \\sin(90^\\circ)}{10} = \\frac{400 \\times 1}{10} = 40 $ m."
+        },
+        {
+            pertanyaan: "Agar sebuah proyektil mencapai jarak mendatar terjauh (R maksimum), berapakah sudut elevasi (θ) yang ideal?",
+            pilihan: [
+                "30°",
+                "45°",
+                "60°",
+                "90°"
+            ],
+            jawaban: "B",
+            penjelasan: "Jarak maksimum dicapai saat nilai $ \\sin(2\\theta) $ maksimum (yaitu 1). Ini terjadi ketika $ 2\\theta = 90^\\circ $, sehingga $ \\theta = 45^\\circ $."
         }
     ];
 
@@ -88,102 +88,11 @@ function initKuis() {
     const hasilFeedbackTeks = document.getElementById('hasil-feedback-teks');
     const hasilFeedbackEmoji = document.getElementById('hasil-feedback-emoji');
 
-    // konfigurasi API sederhana
-    const API_BASE = (typeof window.API_BASE !== 'undefined' && window.API_BASE !== null) ? window.API_BASE : 'http://localhost:3000';
-    const API_URL = API_BASE === '' ? '/api' : `${API_BASE}/api`;
-
-    async function getAuthHeaders() {
-        const user = auth.currentUser;
-        if (!user) return {};
-        try {
-            const token = await user.getIdToken();
-            return { Authorization: `Bearer ${token}` };
-        } catch (e) {
-            console.warn('Gagal ambil ID token:', e);
-            return {};
-        }
-    }
-
     // variabel buat nyimpen state kuis
     let nomorSoalSekarang = 0;
     let skor = 0;
     let jawabanTerpilih = null;
     let kuisSelesai = false;
-
-    // fungsi buat load nilai sebelumnya dari backend API
-    async function muatNilaiSebelumnya() {
-        try {
-            const user = auth.currentUser;
-            if (!user) return;
-            
-            const res = await fetch(`${API_URL}/kuis/pegas?uid=${encodeURIComponent(user.uid)}`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(await getAuthHeaders()),
-                },
-            });
-            if (res.ok) {
-                const data = await res.json();
-                console.log('Data kuis pegas sebelumnya (API):', data);
-                
-                const banner = document.createElement('div');
-                banner.style.cssText = 'background: #e3f2fd; border-left: 4px solid #2196F3; padding: 12px; margin-bottom: 20px; border-radius: 4px; font-size: 14px;';
-                banner.innerHTML = `
-                    <strong>Nilai Terakhir:</strong> ${data.lastScore}% 
-                    (${data.correctAnswers}/${data.totalQuestions} benar) | 
-                    Percobaan: ${data.attempts || 1}x
-                `;
-                 // cek dulu banner belum ada
-                if (!kuisContainer.querySelector('div[style*="background: #e3f2fd"]')) {
-                    kuisContainer.insertBefore(banner, kuisContainer.firstChild);
-                }
-            } else if (res.status !== 404) {
-                console.warn('Gagal ambil nilai sebelumnya:', res.status);
-            }
-        } catch (error) {
-            console.error('Error load previous score:', error);
-        }
-    }
-
-    async function simpanHasilKuis() {
-        try {
-            const user = auth.currentUser;
-            if (!user) {
-                console.error('User tidak terautentikasi');
-                return;
-            }
-
-            const persen = (skor / soalKuis.length) * 100;
-            const payload = {
-                uid: user.uid,
-                userEmail: user.email,
-                lastScore: parseFloat(persen.toFixed(2)),
-                totalQuestions: soalKuis.length,
-                correctAnswers: skor
-            };
-
-            const res = await fetch(`${API_URL}/kuis/pegas`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(await getAuthHeaders()),
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                console.error('Gagal simpan hasil kuis pegas (API):', res.status, err);
-            } else {
-                const saved = await res.json();
-                console.log('Hasil kuis pegas tersimpan (API):', saved);
-            }
-            
-        } catch (error) {
-            console.error('Error menyimpan hasil kuis:', error.code, error.message);
-            console.error('Full error:', error);
-        }
-    }
 
     function mulaiKuis() {
         nomorSoalSekarang = 0;
